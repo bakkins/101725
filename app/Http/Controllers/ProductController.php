@@ -17,9 +17,13 @@ class ProductController extends Controller
 }
 
 public function store(Request $request) {
-    $data = $request->only('name', 'quantity', 'description');
-    $product = Product::create($data);
-    return redirect()->route('products.show', $product);
+    $validated = $request->validate([
+        'name' => 'required|max:255',
+        'quantity' => 'required|integer',
+        'description' => 'required|max:255',
+    ]);
+    $product = Product::create($validated);
+    return redirect()->route('products.show', $product)-> with('success','Produkts izveidots');
 }
 
     public function show(Product $product) {
